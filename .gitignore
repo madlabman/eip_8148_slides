@@ -1,0 +1,4 @@
+# Manual PDF exports and CI build output
+slides.pdf
+_site/
+.DS_Store

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EIP-8148</title>
+
+    <!-- reveal.js + fonts from CDN (pinned). Bump reveal.js@ to upgrade. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/black.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/monokai.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+
+    <!-- Oxocarbon (dark) theme override — https://github.com/madlabman/oxocarbon.nvim -->
+    <style>
+      :root {
+        --r-main-font: "Atkinson Hyperlegible", sans-serif;
+        --r-heading-font: "Atkinson Hyperlegible", sans-serif;
+        --r-code-font: "IBM Plex Mono", monospace;
+        --r-main-font-size: 34px; /* default 42px; lower to fit denser slides */
+        --r-background-color: #161616;
+        --r-main-color: #f2f4f8;
+        --r-heading-color: #f2f4f8;
+        --r-heading-text-transform: none;
+        --r-link-color: #33b1ff;
+        --r-link-color-hover: #82cfff;
+        --r-selection-background-color: #ee5396;
+        --r-selection-color: #161616;
+      }
+      .reveal-viewport { background-color: var(--r-background-color); }
+      /* Balance heading line lengths; avoid orphan words in prose. */
+      .reveal h1, .reveal h2, .reveal h3, .reveal h4 { text-wrap: balance; }
+      .reveal p, .reveal li { text-wrap: pretty; }
+      .reveal h1, .reveal h2 { color: #be95ff; }
+      .reveal strong { color: #ff7eb6; }
+      .reveal em { color: #3ddbd9; font-style: normal; }
+      .reveal code { color: #82cfff; }
+      .reveal pre code { background: #262626; border-radius: 6px; }
+      /* QR codes: square, unframed, transparent; shrink to fit slide width. */
+      .reveal .qr { display: flex; justify-content: center; gap: 1.5em; margin-top: 0.5em; }
+      .reveal .qr figure { margin: 0; flex: 0 1 220px; min-width: 0; }
+      .reveal .qr img {
+        width: 100%; height: auto; aspect-ratio: 1 / 1; max-width: none;
+        object-fit: contain; border: 0; background: none; box-shadow: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section data-markdown="slides.md" data-separator-vertical="^\r?\n--\r?\n$"></section>
+      </div>
+    </div>
+
+    <script type="module">
+      import Reveal from "https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.esm.js";
+      import Markdown from "https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.esm.js";
+      import Highlight from "https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.esm.js";
+      import Notes from "https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.esm.js";
+      import Math from "https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/math/math.esm.js";
+
+      Reveal.initialize({
+        hash: true,
+        slideNumber: "c/t",
+        plugins: [Markdown, Highlight, Notes, Math.KaTeX],
+      });
+    </script>
+  </body>
+</html>
